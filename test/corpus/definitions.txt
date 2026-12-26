@@ -1,0 +1,96 @@
+==================
+Variables and fields
+==================
+float counter;
+float a = 1, b = -2.5;
+vector spot = '0 0 16';
+.float health;
+.void() on_touch;
+---
+
+(source_file
+  (variable_definition
+    (simple_type)
+    (identifier))
+  (variable_definition
+    (simple_type)
+    (identifier)
+    (numeric_literal)
+    (identifier)
+    (numeric_literal))
+  (variable_definition
+    (simple_type)
+    (identifier)
+    (vector_literal
+      (numeric_literal)
+      (numeric_literal)
+      (numeric_literal)))
+  (field_definition
+    (simple_type)
+    (identifier))
+  (field_definition
+    (simple_type)
+    (parameter_list)
+    (identifier)))
+
+==================
+Builtins and prototypes
+==================
+void(string s) print = #99;
+void() idle;
+float(float a, float b) smaller;
+---
+
+(source_file
+  (function_definition
+    (simple_type)
+    (parameter_list
+      (parameter
+        (simple_type)
+        (identifier)))
+    (identifier)
+    (builtin_literal))
+  (function_declaration
+    (simple_type)
+    (parameter_list)
+    (identifier))
+  (function_declaration
+    (simple_type)
+    (parameter_list
+      (parameter
+        (simple_type)
+        (identifier))
+      (parameter
+        (simple_type)
+        (identifier)))
+    (identifier)))
+
+==================
+Functions and frames
+==================
+void() idle =
+{
+    return;
+};
+void() walk1 = [$walk1, walk2] { self.frame = 1; };
+---
+
+(source_file
+  (function_definition
+    (simple_type)
+    (parameter_list)
+    (identifier)
+    (compound_statement
+      (return_statement)))
+  (function_definition
+    (simple_type)
+    (parameter_list)
+    (identifier)
+    (frame_identifier)
+    (identifier)
+    (compound_statement
+      (assignment_expression
+        (field_expression
+          (identifier)
+          (identifier))
+        (numeric_literal)))))

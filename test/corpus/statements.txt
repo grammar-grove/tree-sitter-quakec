@@ -1,0 +1,123 @@
+==================
+Lone semicolons after blocks
+==================
+void() f =
+{
+    if (x)
+    {
+        g();
+    };
+    ;
+    switch (x)
+    {
+    case 1:
+        {
+            g();
+        };
+        break;
+    default:
+        ;
+    }
+};
+---
+
+(source_file
+  (function_definition
+    (simple_type)
+    (parameter_list)
+    (identifier)
+    (compound_statement
+      (if_statement
+        (identifier)
+        (compound_statement
+          (funcall_expression
+            (identifier))))
+      (switch_statement
+        (identifier)
+        (compound_statement
+          (case_statement
+            (numeric_literal)
+            (compound_statement
+              (funcall_expression
+                (identifier)))
+            (break_statement))
+          (case_statement))))))
+
+==================
+Loops and expressions
+==================
+void() f =
+{
+    local float i;
+    while (i < 10 && self.health > 0)
+        i = i + 1;
+    do { i--; } while (i);
+    self.flags = self.flags - (self.flags & 512);
+};
+---
+
+(source_file
+  (function_definition
+    (simple_type)
+    (parameter_list)
+    (identifier)
+    (compound_statement
+      (variable_definition
+        (simple_type)
+        (identifier))
+      (while_statement
+        (binary_expression
+          (binary_expression
+            (identifier)
+            (numeric_literal))
+          (binary_expression
+            (field_expression
+              (identifier)
+              (identifier))
+            (numeric_literal)))
+        (assignment_expression
+          (identifier)
+          (binary_expression
+            (identifier)
+            (numeric_literal))))
+      (do_while_statement
+        (compound_statement
+          (update_expression
+            (identifier)))
+        (identifier))
+      (assignment_expression
+        (field_expression
+          (identifier)
+          (identifier))
+        (binary_expression
+          (field_expression
+            (identifier)
+            (identifier))
+          (binary_expression
+            (field_expression
+              (identifier)
+              (identifier))
+            (numeric_literal)))))))
+
+==================
+Preprocessor and comments
+==================
+#define LIMIT 8
+#ifdef DEBUG
+float trace;
+#endif
+$frame stand1 stand2
+/* block */ // line
+---
+
+(source_file
+  (preproc_def
+    (identifier))
+  (preproc_ifdef
+    (identifier)
+    (variable_definition
+      (simple_type)
+      (identifier)))
+  (modelgen_pragma)
+  (comment)
+  (comment))
